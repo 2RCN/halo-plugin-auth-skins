@@ -1,0 +1,48 @@
+### Maven
+target/
+logs/
+!.mvn/wrapper/maven-wrapper.jar
+
+### Gradle
+.gradle
+/build/
+/out/
+!gradle/wrapper/gradle-wrapper.jar
+bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+log/
+
+### Mac
+.DS_Store
+*/.DS_Store
+
+### Compiled class file
+*.class
+
+### Log file
+*.log
+
+### Package Files
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+### VSCode
+.vscode
+
+### Local file
+application-local.yml
+application-local.yaml
+application-local.properties
+
+/ui/node_modules/
+/workplace/
+/src/main/resources/console/
