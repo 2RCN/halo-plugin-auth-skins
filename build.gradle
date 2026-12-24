@@ -1,0 +1,75 @@
+plugins {
+    id 'java'
+    id "io.freefair.lombok" version "9.2.0"
+    id "run.halo.plugin.devtools" version "0.6.2"
+}
+
+group 'run.halo.authskins'
+version = '1.4.2'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('run.halo.tools.platform:plugin:2.25.0')
+    compileOnly 'run.halo.app:api'
+
+    testImplementation 'run.halo.app:api'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Ship a predictably named plugin jar: zb-auth-skins-1.1.0.jar
+tasks.named('jar') {
+    archiveBaseName = 'zb-auth-skins'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 21
+    // Spring 6.1+ resolves @PathVariable/@RequestParam names from the class file, so the
+    // plugin has to be compiled with -parameters or every endpoint throws
+    // "Name for argument of type [java.lang.String] not specified".
+    options.compilerArgs << "-parameters"
+}
+
+// The Console UI is built by the `ui` subproject and packaged as a legacy (IIFE)
+// console bundle, which keeps the plugin installable from Halo 2.20 to the latest 2.x.
+tasks.register('processUiResources', Copy) {
+    from project(':ui').layout.buildDirectory.dir('dist')
+    into layout.buildDirectory.dir('resources/main/console')
+    dependsOn project(':ui').tasks.named('assemble')
+    shouldRunAfter tasks.named('processResources')
+}
+
+tasks.named('classes') {
+    dependsOn tasks.named('processUiResources')
+}
+
+tasks.named('generatePluginComponentsIdx') {
+    notCompatibleWithConfigurationCache('This task invokes "Task.project" at execution time.')
+}
+
+// Renders the bundled skins to static HTML (build/preview) for visual checks.
+tasks.register('exportPreviews', JavaExec) {
+    group = 'documentation'
+    description = 'Renders every bundled skin into build/preview.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'run.halo.authskins.tools.PreviewExport'
+    args layout.buildDirectory.dir('preview').get().asFile.absolutePath
+}
+
+halo {
+    version = '2.20'
+}
