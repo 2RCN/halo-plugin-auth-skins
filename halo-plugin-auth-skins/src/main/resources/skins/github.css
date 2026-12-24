@@ -1,0 +1,130 @@
+/*
+ * 夜航黑 · GitHub 风：深灰底、细描边卡片、实心绿按钮。
+ */
+
+body.at-page {
+  background-image: radial-gradient(120% 70% at 50% -10%, #161b22 0%, rgba(13, 17, 23, 0) 55%);
+}
+
+body.at-page .halo-form-wrapper {
+  padding: calc(var(--at-card-padding) * 0.95) var(--at-card-padding);
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #161b22;
+  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.35);
+}
+
+body.at-page .at-head {
+  margin-bottom: 1.55em;
+  text-align: center;
+}
+
+body.at-page .at-title {
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+
+body.at-page .at-subtitle {
+  margin-top: 0.5em;
+  font-size: 0.86rem;
+}
+
+body.at-page .halo-form .form-item {
+  margin-bottom: 1.15em;
+}
+
+body.at-page .halo-form .form-item label,
+body.at-page .halo-form .form-item-compact label {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: #e6edf3;
+}
+
+body.at-page .halo-form .form-input {
+  height: 2.95em;
+  padding: 0 0.85em;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #0d1117;
+}
+
+body.at-page .halo-form .form-input:focus-within {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.3);
+}
+
+body.at-page .halo-form .form-item input {
+  color: #e6edf3;
+}
+
+body.at-page .halo-form .form-item-extra-link {
+  font-size: 0.82em;
+  color: #58a6ff;
+}
+
+body.at-page .halo-form button[type="submit"] {
+  height: 2.95em;
+  border-radius: 6px;
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  background: #238636;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+body.at-page .halo-form button[type="submit"]:hover {
+  background: #2ea043;
+  transform: none;
+  box-shadow: 0 0 0 1px rgba(240, 246, 252, 0.1);
+}
+
+body.at-page .halo-form input[type="checkbox"] {
+  border-color: #6e7681;
+}
+
+body.at-page .divider-wrapper {
+  margin: 1.5em 0 1.15em;
+  font-size: 0.78em;
+  color: #8b949e;
+}
+
+body.at-page .divider-wrapper hr {
+  border-top-color: #30363d;
+}
+
+body.at-page .pill-items li {
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #21262d;
+}
+
+body.at-page .pill-items li a,
+body.at-page .pill-items li button {
+  padding: 0.55em 0.9em;
+  font-size: 0.82em;
+  color: #e6edf3;
+}
+
+body.at-page .pill-items li:hover {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+body.at-page .alert {
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  font-size: 0.82em;
+}
+
+body.at-page .at-brand {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+body.at-page .at-footer {
+  font-size: 0.74rem;
+  color: #6e7681;
+}

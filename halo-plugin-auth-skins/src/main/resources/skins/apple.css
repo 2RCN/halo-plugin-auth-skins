@@ -1,0 +1,113 @@
+/*
+ * 极简白 · Apple 风：没有卡片，只有标题、留白和一点蓝。
+ */
+
+body.at-page {
+  background-image: linear-gradient(180deg, #ffffff 0%, #fbfbfd 46%, #f5f5f7 100%);
+}
+
+body.at-page .halo-form-wrapper {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.at-page .at-head {
+  margin-bottom: 2em;
+}
+
+body.at-page .at-title {
+  letter-spacing: -0.038em;
+  line-height: 1.05;
+}
+
+body.at-page .at-subtitle {
+  margin-top: 0.75em;
+  font-size: 0.97rem;
+  letter-spacing: -0.005em;
+  color: #6e6e73;
+}
+
+body.at-page .halo-form .form-item {
+  margin-bottom: 1.15em;
+}
+
+body.at-page .halo-form .form-item label,
+body.at-page .halo-form .form-item-compact label {
+  font-size: 0.82em;
+  font-weight: 500;
+  color: #6e6e73;
+  letter-spacing: -0.005em;
+}
+
+body.at-page .halo-form .form-input {
+  height: 3.2em;
+  padding: 0 1em;
+  border-color: #d2d2d7;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+body.at-page .halo-form .form-input:focus-within {
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.22);
+}
+
+body.at-page .halo-form button[type="submit"] {
+  height: 3.15em;
+  margin-top: 0.35em;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+body.at-page .halo-form button[type="submit"]:hover {
+  background: #0077ed;
+  transform: none;
+  box-shadow: none;
+}
+
+body.at-page .halo-form .form-item-extra-link {
+  font-size: 0.82em;
+  color: #0066cc;
+}
+
+body.at-page .divider-wrapper {
+  margin: 1.7em 0 1.3em;
+  font-size: 0.8em;
+  color: #86868b;
+}
+
+body.at-page .divider-wrapper hr {
+  border-top-color: #e5e5ea;
+}
+
+body.at-page .pill-items li {
+  border-radius: 999px;
+  background: #ffffff;
+  border-color: #e2e2e7;
+}
+
+body.at-page .pill-items li a,
+body.at-page .pill-items li button {
+  padding: 0.55em 1.1em;
+  font-size: 0.84em;
+  color: #1d1d1f;
+}
+
+body.at-page .at-brand {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body.at-page .at-footer {
+  font-size: 0.75rem;
+  letter-spacing: -0.005em;
+  color: #86868b;
+}

@@ -1,0 +1,269 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: zb-auth-skins-settings
+spec:
+  forms:
+    - group: basic
+      label: 基础设置
+      formSchema:
+        - $formkit: switch
+          name: enabled
+          label: 启用换装
+          help: 关闭后立即恢复 Halo 原生登录页外观，已保存的套装不会丢失。
+          value: true
+        - $formkit: select
+          name: activeSkin
+          label: 当前套装
+          help: 这里切换内置套装；想要更多花样可在「登录注册美化」页面复制套装或导入 JSON。
+          value: "zangbai"
+          options:
+            - label: 藏白同款（细虚线 · 纯白）
+              value: "zangbai"
+            - label: 极简白 · Apple 风
+              value: "apple"
+            - label: 云雾白 · Google 风
+              value: "google"
+            - label: 夜航黑 · GitHub 风
+              value: "github"
+            - label: 纸页白 · Notion 风
+              value: "notion"
+            - label: 暗紫光 · Linear 风
+              value: "linear"
+        - $formkit: checkbox
+          name: pages
+          label: 生效页面
+          help: 只勾选需要换装的认证页面，未勾选的页面保持 Halo 原生外观。
+          value:
+            - login
+            - signup
+            - password-reset
+          options:
+            - label: 登录页
+              value: login
+            - label: 注册页
+              value: signup
+            - label: 退出登录页
+              value: logout
+            - label: 找回密码
+              value: password-reset
+            - label: 两步验证
+              value: two-factor
+        - $formkit: switch
+          name: keepBrandMark
+          label: 保留 Halo 标志
+          help: 关闭后使用品牌区（自定义 Logo 与站点名）替代页面顶部的 Halo 标志。
+          value: false
+
+    - group: diy
+      label: DIY 微调
+      formSchema:
+        - $formkit: switch
+          name: diyEnabled
+          label: 启用 DIY 微调
+          help: 在所选套装的基础上叠加你自己的配色、背景、排版与文案。注意：只打开这个开关不会改变外观，下面填了哪一项才会生效哪一项；填完记得点右下角「保存」。
+          value: false
+        - $formkit: text
+          name: primaryColor
+          label: 主色
+          placeholder: "#4ccba0"
+          help: 十六进制颜色，支持 #RGB、#RRGGBB、#RRGGBBAA。同时作用在按钮底色、链接与焦点描边上。
+        - $formkit: text
+          name: accentColor
+          label: 强调色
+          placeholder: "#0ea5e9"
+        - $formkit: select
+          name: backgroundType
+          label: 背景类型
+          value: "inherit"
+          options:
+            - label: 跟随套装
+              value: "inherit"
+            - label: 纯色
+              value: "color"
+            - label: 渐变
+              value: "gradient"
+            - label: 图片
+              value: "image"
+        - $formkit: text
+          name: backgroundValue
+          label: 背景值
+          placeholder: "#0f172a 或 linear-gradient(...)"
+          help: 背景类型为「纯色」填写十六进制颜色，为「渐变」填写 linear-gradient(...)；图片请用下面的图片字段选择。
+        - $formkit: attachment
+          name: backgroundImage
+          label: 背景图片
+          width: "6rem"
+          accepts:
+            - "image/*"
+          help: 从附件库选择；背景类型选「图片」时优先使用这里的图片。
+        - $formkit: number
+          name: backgroundOverlay
+          label: 背景遮罩强度
+          value: 0
+          validation: min:0|max:100
+          help: 0 - 100，数值越大背景越暗，适合在图片上阅读表单。
+        - $formkit: number
+          name: radius
+          label: 圆角（px）
+          value: -1
+          help: 留 -1 表示跟随套装，0 - 40 为自定义圆角。
+        - $formkit: number
+          name: maxWidth
+          label: 内容宽度（em）
+          placeholder: "24"
+          help: 留空跟随套装；常用范围 18 - 40，数字越小越窄。
+        - $formkit: select
+          name: density
+          label: 间距密度
+          value: "inherit"
+          options:
+            - label: 跟随套装
+              value: "inherit"
+            - label: 紧凑
+              value: "compact"
+            - label: 宽松
+              value: "roomy"
+          help: 一键收紧或放松表单内边距与行距。
+        - $formkit: select
+          name: headingSize
+          label: 标题字号
+          value: "inherit"
+          options:
+            - label: 跟随套装
+              value: "inherit"
+            - label: 小
+              value: "small"
+            - label: 中
+              value: "medium"
+            - label: 大
+              value: "large"
+            - label: 特大
+              value: "xlarge"
+        - $formkit: select
+          name: fontFamily
+          label: 字体
+          value: "inherit"
+          options:
+            - label: 跟随套装
+              value: "inherit"
+            - label: 系统无衬线
+              value: "system"
+            - label: 衬线（宋体感）
+              value: "serif"
+            - label: 等宽
+              value: "mono"
+            - label: 圆润
+              value: "rounded"
+            - label: 自定义字体栈
+              value: "custom"
+        - $formkit: text
+          name: fontFamilyCustom
+          label: 自定义字体栈
+          placeholder: '"Inter", system-ui, sans-serif'
+          help: 字体选择为「自定义字体栈」时生效。
+        - $formkit: text
+          name: fontUrl
+          label: 自定义字体地址
+          placeholder: https://example.com/font.css
+          help: 可选，填入 Web 字体 CSS 地址后会注入到认证页面 head。
+        - $formkit: text
+          name: brandName
+          label: 品牌名称
+          placeholder: 留空则使用套装自带的站点名
+        - $formkit: attachment
+          name: logoUrl
+          label: Logo 图片
+          width: "4rem"
+          accepts:
+            - "image/*"
+          help: 从附件库选择图片；留空则不显示品牌图标，只显示品牌名称。
+        - $formkit: color
+          name: surfaceColor
+          label: 卡片底色
+          help: 留空跟随套装。填了会覆盖表单卡片的底色。
+        - $formkit: color
+          name: inputColor
+          label: 输入框底色
+          help: 留空跟随套装。
+        - $formkit: color
+          name: borderColor
+          label: 边框与分割线颜色
+          help: 留空跟随套装。输入框、虚线框、胶囊标签的描边都会跟着变。
+        - $formkit: color
+          name: buttonTextColor
+          label: 按钮文字色
+          help: 留空跟随套装。按钮太浅时可改成深色文字。
+        - $formkit: text
+          name: title
+          label: 登录页标题
+          placeholder: 登录
+        - $formkit: text
+          name: subtitle
+          label: 登录页副标题
+          placeholder: 继续你的记录。
+        - $formkit: text
+          name: footer
+          label: 页脚文案
+          placeholder: © 你的站点
+        - $formkit: select
+          name: colorScheme
+          label: 明暗模式
+          value: "inherit"
+          options:
+            - label: 跟随套装
+              value: "inherit"
+            - label: 始终浅色
+              value: "light"
+            - label: 始终深色
+              value: "dark"
+            - label: 跟随系统
+              value: "auto"
+        - $formkit: switch
+          name: showLanguageSwitcher
+          label: 显示语言切换
+          value: false
+          help: 默认不显示语言下拉框；打开后会在表单下方出现。
+        - $formkit: switch
+          name: showReturnToSite
+          label: 显示「返回网站」
+          value: false
+          help: 默认不显示返回首页的链接；打开后恢复 Halo 原生的返回入口。
+        - $formkit: switch
+          name: hideSocialLogin
+          label: 隐藏第三方登录
+          value: false
+        - $formkit: switch
+          name: hideSignupNotice
+          label: 隐藏注册引导
+          value: false
+        - $formkit: code
+          name: tokenOverrides
+          label: 高级变量覆盖
+          language: css
+          height: 140
+          help: 一行一个，例如 --at-accent:#e11d48 或 --at-card-radius:4px。可覆盖套装与 DIY 的全部 --at-* 变量，是最后一道自定义入口。
+        - $formkit: code
+          name: customCss
+          label: 自定义 CSS
+          language: css
+          height: 220
+          help: 追加在套装样式之后，可以用它做任意细节调整，写错也不会影响登录逻辑。
+
+    - group: advanced
+      label: 高级
+      formSchema:
+        - $formkit: select
+          name: injectMode
+          label: 注入方式
+          value: "decorate"
+          options:
+            - label: 装饰原生页面（推荐）
+              value: "decorate"
+            - label: 关闭注入（仅调试）
+              value: "off"
+          help: 装饰模式保留 Halo 原生表单与脚本，只替换外观，不会影响登录流程。
+        - $formkit: switch
+          name: debugComment
+          label: 在页面中保留注释标记
+          value: false
